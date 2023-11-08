@@ -3,7 +3,6 @@ This release contains several breaking changes. Most notably:
 * Publishing domain events via ISaveChangesInterceptor (Enigmatry.Entry.EntityFramework building block)
 * Removing the IDbContextAccessTokenProvider (Enigmatry.Entry.EntityFramework building block)
 
-
 ### Upgrading MediatR to version 12
 We updated building blocks to target MediatR v12. With this version of MediatR a lot of breaking changes were introduced. Please follow the [upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0) when updating your project.
 
@@ -50,7 +49,7 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 ### Removing the IDbContextAccessTokenProvider
 
 This provider was needed to negotiate connection with Azure SQL Database when application is using managed identity to access.
-With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in by the library it self.
+With new versions of the `Microsoft.Data.SqlClient` negotiation and acquiring of an access token is done in by the library it self.
 
 `IDbContextAccessTokenProvider` is not needed and can be removed:
 ```diff
@@ -63,6 +62,8 @@ Database connection string for your test / acc / prod environment needs to be up
 + Server=tcp:enigmatry-test.database.windows.net,1433;Database=enigmatry-blueprint-test;Authentication=Active Directory Default;Connection Timeout=30
 ```
 
-
+### Blueprint Template PR
+For more details, you can check the [PR](https://dev.azure.com/enigmatry/Enigmatry%20Blueprint%20Template/_git/enigmatry-blueprint-template/pullrequest/9215) for upgrading packages in the Blueprint Template.
+ 
 
 
