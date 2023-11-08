@@ -1,0 +1,40 @@
+This release contains several breaking changes. Most notably: 
+* Updating MediatR to version 12
+* Using ISaveChangesInterceptor for publishing domain events (Enigmatry.Entry.EntityFramework building block)
+* Removing the IDbContextAccessTokenProvider (Enigmatry.Entry.EntityFramework building block)
+
+
+### Updating MediatR to version 12
+MediatR introduced a lot of breaking changes with version 12: [Update guide] (https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
+
+### Using `ISaveChangesInterceptor` for publishing domain events
+We introduced `PublishDomainEventsInterceptor` for publishing domain events. This means `MediatRDbContext` base class is removed. Update your project's `DbContext` to inherit from `BaseDbContext` instead:
+
+```diff
+
+- public class BlueprintContext : MediatRDbContext
++ public class BlueprintContext : BaseDbContext
+{
+-    public BlueprintContext(DbContextOptions options,
+-        IMediator mediator,
+-        IDbContextAccessTokenProvider dbContextAccessTokenProvider,
+-        ILogger<BlueprintContext> logger) :
+-        base(CreateOptions(), options, mediator, logger, dbContextAccessTokenProvider)
++    public BlueprintContext(DbContextOptions options) :
++        base(CreateOptions(), options)
+    {
+    }
+}
+```
+`PublishDomainEventsInterceptor` needs to be registered with DI and EntityFramework otherwise domain events will not be published! This is a major changes since previously nothing additionally needed to be done except for inheriting from the `MediatRDbContext'.
+
+Registering `PublishDomainEventsInterceptor`:
+
+```
+
+```
+
+ 
+
+
+
