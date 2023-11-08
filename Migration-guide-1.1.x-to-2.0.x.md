@@ -1,14 +1,14 @@
 This release contains several breaking changes. Most notably: 
-* Updating MediatR to version 12
+* Upgrading MediatR to version 12
 * Publishing domain events via ISaveChangesInterceptor (Enigmatry.Entry.EntityFramework building block)
 * Removing the IDbContextAccessTokenProvider (Enigmatry.Entry.EntityFramework building block)
 
 
-### Updating MediatR to version 12
-MediatR introduced a lot of breaking changes with version 12. Please follow the MediatR's [upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
+#### Upgrading MediatR to version 12
+We updated building blocks to target MediatR v12. With this version of MediatR a lot of breaking changes were introduced. Please follow the [upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0) when updating your project.
 
 
-### Publishing domain events via ISaveChangesInterceptor
+#### Publishing domain events via ISaveChangesInterceptor
 We introduced `PublishDomainEventsInterceptor` for publishing domain events. This means `MediatRDbContext` base class is removed. Update your project's `DbContext` to inherit from `BaseDbContext` instead:
 
 ```diff
@@ -27,7 +27,7 @@ We introduced `PublishDomainEventsInterceptor` for publishing domain events. Thi
     }
 }
 ```
-`PublishDomainEventsInterceptor` needs to be registered with DI and EntityFramework otherwise domain events will not be published! This is a major changes since previously nothing additionally needed to be done except for inheriting from the `MediatRDbContext'.
+`PublishDomainEventsInterceptor` needs to be registered with DI and EntityFramework otherwise domain events will not be published. This is a major changes since previously nothing additionally needed to be done except for inheriting from the `MediatRDbContext'.
 
 Registering `PublishDomainEventsInterceptor`:
 
@@ -41,8 +41,7 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 	var optionsBuilder = new DbContextOptionsBuilder();
 ...
 +	// Interceptors will be executed in the order they are added
-+	optionsBuilder.AddInterceptors(
-+		container.Resolve<PublishDomainEventsInterceptor>());
++	optionsBuilder.AddInterceptors(container.Resolve<PublishDomainEventsInterceptor>());
 
 	return optionsBuilder.Options;
 }
@@ -50,15 +49,19 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 
 ### Removing the IDbContextAccessTokenProvider
 
-This provider was needed to negotiate connection with Azure SQL Database when application is using managed identity to access the database.
-With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in by this library.
+This provider was needed to negotiate connection with Azure SQL Database when application is using managed identity to access.
+With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in by the library it self.
 
 `IDbContextAccessTokenProvider` is not needed and can be removed:
 ```diff
 - builder.RegisterType<DbContextAccessTokenProvider>().As<IDbContextAccessTokenProvider>().InstancePerLifetimeScope();
 ```
 
-Database connection string needs to be updated with 
+Database connection string for your test / acc / prod environment needs to be updated to include `Authentication=Active Directory Default;`:
+```diff
+- Server=tcp:enigmatry-test.database.windows.net,1433;Database=enigmatry-blueprint-test;Connection Timeout=30
++ Server=tcp:enigmatry-test.database.windows.net,1433;Database=enigmatry-blueprint-test;Authentication=Active Directory Default;Connection Timeout=30
+```
 
 
 
