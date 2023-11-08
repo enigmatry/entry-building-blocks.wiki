@@ -32,16 +32,16 @@ Registering `PublishDomainEventsInterceptor`:
 
 ```diff
 // Registering interceptors as self because we want to resolve them individually to add them to the DbContextOptions in the correct order
-builder.RegisterType<PublishDomainEventsInterceptor>().AsSelf().InstancePerLifetimeScope();
++ builder.RegisterType<PublishDomainEventsInterceptor>().AsSelf().InstancePerLifetimeScope();
 
 // Interceptors can be registered with EF via DbContextOptions
 private DbContextOptions CreateDbContextOptions(IComponentContext container)
 {
 	var optionsBuilder = new DbContextOptionsBuilder();
 ...
-	// Interceptors will be executed in the order they are added
-	optionsBuilder.AddInterceptors(
-		container.Resolve<PublishDomainEventsInterceptor>());
++	// Interceptors will be executed in the order they are added
++	optionsBuilder.AddInterceptors(
++		container.Resolve<PublishDomainEventsInterceptor>());
 
 	return optionsBuilder.Options;
 }
