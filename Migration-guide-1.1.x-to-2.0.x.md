@@ -48,6 +48,11 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 ```
 
 ### Removing the IDbContextAccessTokenProvider
+
+`IDbContextAccessTokenProvider` is not needed and can be removed:
+```diff
+- builder.RegisterType<DbContextAccessTokenProvider>().As<IDbContextAccessTokenProvider>().InstancePerLifetimeScope();
+```
  
 
 
