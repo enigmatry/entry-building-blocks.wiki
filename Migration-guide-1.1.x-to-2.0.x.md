@@ -49,11 +49,15 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 
 ### Removing the IDbContextAccessTokenProvider
 
+This provider was needed to negotiate connection with Azure SQL Database when application is using managed identity to access the database.
+With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in the library.
+
 `IDbContextAccessTokenProvider` is not needed and can be removed:
 ```diff
 - builder.RegisterType<DbContextAccessTokenProvider>().As<IDbContextAccessTokenProvider>().InstancePerLifetimeScope();
 ```
- 
+
+
 
 
 
