@@ -47,7 +47,7 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 }
 ```
 
-
+### Removing the IDbContextAccessTokenProvider
  
 
 
