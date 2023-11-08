@@ -5,7 +5,7 @@ This release contains several breaking changes. Most notably:
 
 
 ### Updating MediatR to version 12
-MediatR introduced a lot of breaking changes with version 12: [Update guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
+MediatR introduced a lot of breaking changes with version 12: [Upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
 
 ### Using `ISaveChangesInterceptor` for publishing domain events
 We introduced `PublishDomainEventsInterceptor` for publishing domain events. This means `MediatRDbContext` base class is removed. Update your project's `DbContext` to inherit from `BaseDbContext` instead:
