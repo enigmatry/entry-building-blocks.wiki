@@ -1,11 +1,12 @@
 This release contains several breaking changes. Most notably: 
-* Updating MediatR version 12
+* Updating MediatR to version 12
 * Publishing domain events via ISaveChangesInterceptor (Enigmatry.Entry.EntityFramework building block)
 * Removing the IDbContextAccessTokenProvider (Enigmatry.Entry.EntityFramework building block)
 
 
-### Updating MediatR version 12
-MediatR introduced a lot of breaking changes with version 12. Please follow the [upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
+### Updating MediatR to version 12
+MediatR introduced a lot of breaking changes with version 12. Please follow the MediatR's [upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
+
 
 ### Publishing domain events via ISaveChangesInterceptor
 We introduced `PublishDomainEventsInterceptor` for publishing domain events. This means `MediatRDbContext` base class is removed. Update your project's `DbContext` to inherit from `BaseDbContext` instead:
@@ -50,13 +51,14 @@ private DbContextOptions CreateDbContextOptions(IComponentContext container)
 ### Removing the IDbContextAccessTokenProvider
 
 This provider was needed to negotiate connection with Azure SQL Database when application is using managed identity to access the database.
-With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in the library.
+With new versions of `Microsoft.Data.SqlClient` negotiation and acquiring of the access token is done in by this library.
 
 `IDbContextAccessTokenProvider` is not needed and can be removed:
 ```diff
 - builder.RegisterType<DbContextAccessTokenProvider>().As<IDbContextAccessTokenProvider>().InstancePerLifetimeScope();
 ```
 
+Database connection string needs to be updated with 
 
 
 
