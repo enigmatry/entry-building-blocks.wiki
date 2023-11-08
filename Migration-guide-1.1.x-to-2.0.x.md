@@ -1,10 +1,10 @@
 This release contains several breaking changes. Most notably: 
-* Updating MediatR to version 12
-* Using ISaveChangesInterceptor for publishing domain events (Enigmatry.Entry.EntityFramework building block)
+* Updating MediatR version 12
+* Publishing domain events via ISaveChangesInterceptor (Enigmatry.Entry.EntityFramework building block)
 * Removing the IDbContextAccessTokenProvider (Enigmatry.Entry.EntityFramework building block)
 
 
-### Updating MediatR to version 12
+### Updating MediatR version 12
 MediatR introduced a lot of breaking changes with version 12: [Upgrade guide](https://github.com/jbogard/MediatR/wiki/Migration-Guide-11.x-to-12.0)
 
 ### Using `ISaveChangesInterceptor` for publishing domain events
